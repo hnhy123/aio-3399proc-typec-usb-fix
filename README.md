@@ -1,16 +1,20 @@
-# AIO-3399ProC (RK3399Pro, Firefly) Armbian Type-C 不识别 U盘 —— DTB 修复
+AIO-3399ProC设备信息
+带壳整机名称：EC-A3399ProC
+开发板名称: AIO-3399ProC
+芯片型号：RK3399pro
+
+# AIO-3399ProC (RK3399Pro, Firefly) Armbian Type-C 不识别外设 —— DTB 修复
 
 Armbian Type-C USB fix for the Firefly AIO-3399ProC board: patched DTB
 (missing Type-C VBUS regulator + DWC3 stuck in OTG limbo) plus build & install
 scripts. English summary at the bottom.
 
-日期:2026-11-30
 系统:Armbian 26.11.0, 内核 6.18.63-ophub, DTB `rk3399pro-firefly-aioc.dtb`
 启动介质:TF 卡(eMMC 上保留官方 Ubuntu20.04,用于 A/B 对比)
 
 ## 现象
 
-Type-C 口插 U 盘/外设完全无反应,内核零 USB 事件;USB-A 口正常。
+Type-C 口插外设及U盘完全无反应,内核零 USB 事件;USB-A 口正常。
 
 ## 根因(两层,均在 Armbian 的 DTS 里)
 
@@ -75,8 +79,11 @@ vbus_typec: regulator-vbus-typec {
   vendor 内核靠极性翻转能用上好的一组;mainline 无 extcon/极性支持,
   永远用差的一组 → USB3-only 设备必然不稳。与本次修复无关,
   官方系统同样复现(不是"官方没问题")。
-- 实用建议:**USB3-only 设备(U 盘/硬盘盒)插 USB3.0 Type-A 口;
-  Type-C 用于 USB2 外设/绝大多数 U 盘**。
+
+【建议:】- Type-C接口只有CC1面稳定可以使用，使用设备时找出稳定的那一面标记好，以后一直朝此面插入使用即可;
+【建议:】- Type-C接口只有CC1面稳定可以使用，使用设备时找出稳定的那一面标记好，以后一直朝此面插入使用即可;
+【建议:】- Type-C接口只有CC1面稳定可以使用，使用设备时找出稳定的那一面标记好，以后一直朝此面插入使用即可。
+  
 
 ## 使用
 
